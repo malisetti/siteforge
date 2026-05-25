@@ -1,0 +1,15 @@
+{{define "index.html"}}{{template "layout-start" .Site}}
+<h1>{{.Site.Title}}</h1>
+<ul class="post-list">
+{{range .Posts}}
+<li><a href="{{.URL}}">{{.Title}}</a> {{if .Date}}<span>{{.Date}}</span>{{end}}</li>
+{{end}}
+</ul>
+{{if gt .TotalPages 1}}
+<nav class="pagination">
+{{if .PrevURL}}<a href="{{.PrevURL}}">Prev</a>{{end}}
+<span>Page {{.PageNum}} of {{.TotalPages}}</span>
+{{if .NextURL}}<a href="{{.NextURL}}">Next</a>{{end}}
+</nav>
+{{end}}
+{{template "layout-end" .}}{{end}}

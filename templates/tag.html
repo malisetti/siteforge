@@ -1,0 +1,8 @@
+{{define "tag.html"}}{{template "layout-start" .Site}}
+<h1>Tag: {{.Tag}}</h1>
+<ul class="post-list">
+{{range .Posts}}
+<li><a href="{{.URL}}">{{.Title}}</a></li>
+{{end}}
+</ul>
+{{template "layout-end" .}}{{end}}
